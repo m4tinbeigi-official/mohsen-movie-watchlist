@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>واچ‌لیست فیلم و سریال پیشنهادی محسن کریمی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: rgba(22, 27, 46, 0.7);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --tag-bg: rgba(99, 102, 241, 0.15);
+      --watched-bg: rgba(16, 185, 129, 0.15);
+      --watched-color: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2.5rem 1rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding: 2rem 1rem;
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #a5b4fc 0%, #818cf8 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .search-box {
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 250px;
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    .filter-btn {
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 2.5rem 0 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #e2e8f0;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 0.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #fff;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .card-fa-title {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    .badge.watched {
+      background: var(--watched-bg);
+      color: var(--watched-color);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--card-border);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>واچ‌لیست پیشنهادی فیلم و سریال</h1>
+      <p class="subtitle">گلچین شاهکارهای سینمایی، معمایی، روان‌شناختی و سریال‌های برتر — به پیشنهاد محسن کریمی (@Lerno_web)</p>
+    </header>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" class="search-input" placeholder="جستجوی فیلم یا سریال...">
+      <button class="filter-btn active" onclick="filterCategory('all')">همه</button>
+      <button class="filter-btn" onclick="filterCategory('movies')">سینمایی</button>
+      <button class="filter-btn" onclick="filterCategory('franchises')">چندگانه‌ها</button>
+      <button class="filter-btn" onclick="filterCategory('series')">سریال‌ها</button>
+      <button class="filter-btn" onclick="filterCategory('fantasy')">فانتزی</button>
+    </div>
+
+    <!-- 1. Movies -->
+    <div class="category-block" data-cat="movies">
+      <h2 class="section-title">🎬 شاهکارهای سینمایی (معمایی، روان‌شناختی، سای‌فای و درام)</h2>
+      <div class="grid" id="moviesGrid"></div>
+    </div>
+
+    <!-- 2. Franchises -->
+    <div class="category-block" data-cat="franchises">
+      <h2 class="section-title">🌌 کالکشن‌ها و فرنچایزهای بزرگ سینمایی</h2>
+      <div class="grid" id="franchisesGrid"></div>
+    </div>
+
+    <!-- 3. Fantasy -->
+    <div class="category-block" data-cat="fantasy">
+      <h2 class="section-title">✨ فانتزی و ماجراجویی (مکمل)</h2>
+      <div class="grid" id="fantasyGrid"></div>
+    </div>
+
+    <!-- 4. Series -->
+    <div class="category-block" data-cat="series">
+      <h2 class="section-title">📺 سریال‌های برتر</h2>
+      <div class="grid" id="seriesGrid"></div>
+    </div>
+
+    <footer>
+      گردآوری شده توسط ریک سانچز | توسعه‌یافته بر بستر GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const movies = [
+      { en: "Inception (2010)", fa: "تلقین", tag: "Sci-Fi / Thriller" },
+      { en: "Shutter Island (2010)", fa: "جزیره شاتر", tag: "Mystery / Thriller" },
+      { en: "The Shawshank Redemption (1994)", fa: "رستگاری در شاوشنک", tag: "Drama" },
+      { en: "Mr. Nobody (2009)", fa: "آقای نوبادی", tag: "Sci-Fi / Philosophy" },
+      { en: "Insomnia (2002)", fa: "بی‌خوابی", tag: "Thriller" },
+      { en: "Snowpiercer (2013)", fa: "برف‌شکن", tag: "Sci-Fi / Action" },
+      { en: "Predestination (2014)", fa: "تقدیر (دیده‌شده ✅)", tag: "Sci-Fi / Time Travel", watched: true },
+      { en: "The Sixth Sense (1999)", fa: "حس ششم", tag: "Mystery / Thriller" },
+      { en: "The Prestige (2006)", fa: "پرستیژ / حیثیت", tag: "Mystery / Drama" },
+      { en: "The Platform (El hoyo - 2019)", fa: "پلتفرم", tag: "Sci-Fi / Social" },
+      { en: "The Devil's Advocate (1997)", fa: "وکیل مدافع شیطان", tag: "Mystery / Drama" },
+      { en: "The Usual Suspects (1995)", fa: "مظنونین همیشگی", tag: "Crime / Mystery" },
+      { en: "Se7en (1995)", fa: "هفت", tag: "Crime / Thriller" },
+      { en: "The Departed (2006)", fa: "رفتگان", tag: "Crime / Drama" },
+      { en: "The Wolf of Wall Street (2013)", fa: "گرگ وال‌استریت", tag: "Biography / Comedy" },
+      { en: "V for Vendetta (2005)", fa: "وی مثل وندتا", tag: "Sci-Fi / Action" },
+      { en: "Mother! (2017)", fa: "مادر!", tag: "Psychological / Drama" },
+      { en: "The Fountain (2006)", fa: "چشمه", tag: "Sci-Fi / Romance" },
+      { en: "Gone Girl (2014)", fa: "دختر گم‌شده", tag: "Mystery / Thriller" },
+      { en: "Memories of Murder (2003)", fa: "خاطرات قتل", tag: "Crime / Thriller" },
+      { en: "Parasite (2019)", fa: "انگل", tag: "Thriller / Drama" },
+      { en: "Incendies (2010)", fa: "ویران‌دژ (انتقام/آتش‌ها)", tag: "Mystery / Drama" },
+      { en: "The Invisible Guest (2016)", fa: "مهمان نامرئی (اسپانیا)", tag: "Mystery / Thriller" },
+      { en: "Dangal (2016)", fa: "دانگال", tag: "Biography / Drama" },
+      { en: "Life of Pi (2012)", fa: "زندگی پای", tag: "Adventure / Drama" },
+      { en: "Wonder (2017)", fa: "اعجوبه", tag: "Drama / Family" },
+      { en: "Law Abiding Citizen (2009)", fa: "شهروند مطیع قانون", tag: "Action / Thriller" },
+      { en: "Secret Window (2004)", fa: "پنجره مخفی", tag: "Mystery / Thriller" },
+      { en: "Room (2015)", fa: "اتاق", tag: "Drama / Thriller" },
+      { en: "Three Billboards Outside Ebbing (2017)", fa: "سه بیلبورد خارج از ابینگ", tag: "Crime / Drama" },
+      { en: "Bohemian Rhapsody (2018)", fa: "راپسودی بوهمی", tag: "Biography / Music" },
+      { en: "The Gentlemen (2019)", fa: "آقایان", tag: "Action / Comedy" },
+      { en: "Desperado (1995)", fa: "دسپرادو", tag: "Action / Crime" },
+      { en: "Coco (2017)", fa: "کوکو", tag: "Animation / Fantasy" },
+      { en: "Your Name (2016)", fa: "نام تو", tag: "Animation / Romance" },
+      { en: "Joker (2019)", fa: "جوکر", tag: "Crime / Drama" },
+      { en: "Confession of Murder (2012)", fa: "اعترافات قاتل (کره‌ای)", tag: "Action / Thriller" },
+      { en: "Django Unchained (2012)", fa: "جنگوی زنجیرگسسته", tag: "Western / Drama" },
+      { en: "Wild Tales (2014)", fa: "قصه‌های وحشی (اسپانیا)", tag: "Comedy / Drama" },
+      { en: "A Monster Calls (2016)", fa: "هیولایی فرا می‌خواند", tag: "Fantasy / Drama" },
+      { en: "Who Am I (2014)", fa: "من کی هستم", tag: "Crime / Sci-Fi" },
+      { en: "3:10 to Yuma (2007)", fa: "۳:۱۰ به یوما", tag: "Western / Action" },
+      { en: "Gold (2016)", fa: "طلا", tag: "Adventure / Drama" },
+      { en: "12 Angry Men (1957)", fa: "۱۲ مرد خشمگین", tag: "Crime / Drama" },
+      { en: "The Call (2020)", fa: "تماس (کره‌ای)", tag: "Sci-Fi / Thriller" },
+      { en: "Tenet (2020)", fa: "تنت", tag: "Sci-Fi / Action" },
+      { en: "Her (2013)", fa: "او", tag: "Sci-Fi / Romance" },
+      { en: "The Silence of the Lambs (1991)", fa: "سکوت بره‌ها", tag: "Crime / Thriller" },
+      { en: "Identity (2003)", fa: "هویت", tag: "Mystery / Thriller" },
+      { en: "Stonehearst Asylum (2014)", fa: "تیمارستان استون‌هرست", tag: "Mystery / Thriller" },
+      { en: "Source Code (2011)", fa: "کد منبع", tag: "Sci-Fi / Mystery" },
+      { en: "Dark City (1998)", fa: "شهر تاریک", tag: "Sci-Fi / Mystery" },
+      { en: "Capernaum (2018)", fa: "کفرناحوم", tag: "Drama" },
+      { en: "Miss Peregrine's Home (2016)", fa: "خانه دوشیزه پرگرین", tag: "Fantasy / Adventure" },
+      { en: "The Thirteenth Floor (1999)", fa: "طبقه سیزدهم", tag: "Sci-Fi / Mystery" },
+      { en: "Déjà Vu (2006)", fa: "دژاوو", tag: "Sci-Fi / Action" },
+      { en: "Prince of Persia (2010)", fa: "شاهزاده پارسی", tag: "Action / Fantasy" },
+      { en: "Life Is Beautiful (1997)", fa: "زندگی زیباست", tag: "Comedy / Drama" },
+      { en: "Pan's Labyrinth (2006)", fa: "هزارتوی پن", tag: "Fantasy / Drama" },
+      { en: "No Country for Old Men (2007)", fa: "جایی برای پیرمردها نیست", tag: "Crime / Thriller" },
+      { en: "A Dangerous Method (2011)", fa: "یک روش خطرناک", tag: "Biography / Drama" },
+      { en: "Inside Out (2015)", fa: "درون و بیرون", tag: "Animation / Adventure" },
+      { en: "Soul (2020)", fa: "روح", tag: "Animation / Comedy" },
+      { en: "Ready Player One (2018)", fa: "بازیکن شماره یک آماده", tag: "Sci-Fi / Action" },
+      { en: "Aladdin (2019)", fa: "علاءالدین", tag: "Adventure / Fantasy" },
+      { en: "47 Ronin (2013)", fa: "۴۷ رونین", tag: "Action / Fantasy" },
+      { en: "Léon: The Professional (1994)", fa: "لئون حرفه‌ای", tag: "Action / Crime" },
+      { en: "Darkest Hour (2017)", fa: "تاریک‌ترین لحظات", tag: "Biography / Drama" },
+      { en: "The Shining (1980)", fa: "درخشش", tag: "Horror / Mystery" },
+      { en: "Oppenheimer (2023)", fa: "اوپنهایمر", tag: "Biography / Drama" },
+      { en: "Poor Things (2023)", fa: "موجودات بیچاره", tag: "Comedy / Sci-Fi" },
+      { en: "Knives Out (2019)", fa: "چاقوکشی", tag: "Comedy / Mystery" },
+      { en: "Whiplash (2014)", fa: "شلاق", tag: "Drama / Music" },
+      { en: "Society of the Snow (2023)", fa: "انجمن برف", tag: "Adventure / Biography" },
+      { en: "Maharaja (2024)", fa: "ماهاراجا", tag: "Action / Drama" },
+      { en: "Upgrade (2018)", fa: "ارتقا", tag: "Action / Sci-Fi" },
+      { en: "Oldboy (2003)", fa: "اولدبوی", tag: "Action / Mystery" },
+      { en: "The Handmaiden (2016)", fa: "ندیمه", tag: "Drama / Thriller" },
+      { en: "The Truman Show (1998)", fa: "نمایش ترومن", tag: "Comedy / Drama" },
+      { en: "Interstellar (2014)", fa: "میان‌ستاره‌ای", tag: "Sci-Fi / Adventure" },
+      { en: "The Mountain Between Us (2017)", fa: "کوه میان ما", tag: "Adventure / Drama" },
+      { en: "Fight Club (1999)", fa: "باشگاه مشت‌زنی", tag: "Drama" },
+      { en: "Victor Frankenstein (2015)", fa: "ویکتور فرانکنشتاین", tag: "Sci-Fi / Drama" },
+      { en: "God's Crooked Lines (2022)", fa: "خطوط کج و معوج خدا", tag: "Mystery / Thriller" },
+      { en: "Good Luck, Have Fun, Don't Die (2025)", fa: "موفق باشی، خوش بگذره، نمیر", tag: "Sci-Fi / Action" }
+    ];
+
+    const franchises = [
+      { en: "The Lord of the Rings Trilogy", fa: "سه‌گانه ارباب حلقه‌ها", tag: "Franchise" },
+      { en: "The Matrix Collection", fa: "کالکشن ماتریکس", tag: "Franchise" },
+      { en: "The Dark Knight Trilogy", fa: "سه‌گانه شوالیه تاریکی نولان", tag: "Franchise" },
+      { en: "Star Wars Saga", fa: "حماسه جنگ ستارگان", tag: "Franchise" },
+      { en: "Pirates of the Caribbean", fa: "دزدان دریایی کارائیب", tag: "Franchise" },
+      { en: "Harry Potter Series", fa: "مجموعه فیلم‌های هری پاتر", tag: "Franchise" },
+      { en: "The Butterfly Effect Collection", fa: "مجموعه اثر پروانه‌ای", tag: "Franchise" },
+      { en: "Mad Max Series", fa: "مد مکس", tag: "Franchise" },
+      { en: "John Wick Saga", fa: "جان ویک", tag: "Franchise" },
+      { en: "Planet of the Apes Series", fa: "سیاره میمون‌ها", tag: "Franchise" },
+      { en: "Avatar Series", fa: "آواتار", tag: "Franchise" },
+      { en: "Marvel Cinematic Universe (MCU)", fa: "دنیای سینمایی مارول", tag: "Franchise" },
+      { en: "Divergent Series", fa: "مجموعه ناهمتا", tag: "Franchise" },
+      { en: "The Chronicles of Narnia", fa: "سرگذشت نارنیا", tag: "Franchise" },
+      { en: "The Croods Collection", fa: "غارنشینان", tag: "Franchise" },
+      { en: "Hercule Poirot Movie Collection", fa: "فیلم‌های معمایی هرکول پوآرو", tag: "Franchise" }
+    ];
+
+    const fantasy = [
+      { en: "Jumanji", fa: "جومانجی", tag: "Fantasy" },
+      { en: "The Chronicles of Riddick", fa: "ریدیک", tag: "Sci-Fi Fantasy" },
+      { en: "Charlie and the Chocolate Factory", fa: "چارلی و کارخانه شکلات‌سازی", tag: "Fantasy" },
+      { en: "Edward Scissorhands", fa: "ادوارد دست‌قیچی", tag: "Fantasy / Drama" },
+      { en: "Aquaman", fa: "آکوامن", tag: "Fantasy / Action" },
+      { en: "Doctor Strange", fa: "دکتر استرنج", tag: "Fantasy / MCU" },
+      { en: "Guardians of the Galaxy", fa: "نگهبانان کهکشان", tag: "Sci-Fi / Comedy" },
+      { en: "Warcraft (2016)", fa: "وارکرفت", tag: "Fantasy / Action" },
+      { en: "Jupiter Ascending", fa: "صعود ژوپیتر", tag: "Sci-Fi Fantasy" },
+      { en: "Renfield (2023)", fa: "رنفیلد (خون‌آشام نیکلاس کیج)", tag: "Fantasy / Comedy" },
+      { en: "Alice in Wonderland", fa: "آلیس در سرزمین عجایب", tag: "Fantasy" },
+      { en: "The Pirates (Korean)", fa: "دزدان دریایی (کره‌ای)", tag: "Adventure" },
+      { en: "The Legend of Tarzan (2016)", fa: "افسانه تارزان", tag: "Adventure" },
+      { en: "Ghost Rider", fa: "گوست رایدر / روح‌سوار", tag: "Fantasy / Action" },
+      { en: "Night at the Museum", fa: "شب در موزه", tag: "Fantasy / Comedy" },
+      { en: "The Great Wall (2016)", fa: "دیوار بزرگ", tag: "Fantasy / Action" },
+      { en: "The Physician (2013)", fa: "طبیب / ابوعلی سینا", tag: "History / Adventure" },
+      { en: "How to Train Your Dragon", fa: "مربی اژدها", tag: "Animation" },
+      { en: "Tomorrowland", fa: "سرزمین فردا", tag: "Sci-Fi / Adventure" },
+      { en: "Hugo (2011)", fa: "هوگو", tag: "Drama / Mystery" },
+      { en: "Rebel Moon", fa: "ربل مون", tag: "Sci-Fi" },
+      { en: "Wicked", fa: "شرور", tag: "Fantasy / Musical" },
+      { en: "Barbie (2023)", fa: "باربی", tag: "Comedy / Fantasy" },
+      { en: "The Illusionist (2006)", fa: "شعبده‌باز", tag: "Mystery / Drama" },
+      { en: "Jack the Giant Slayer", fa: "جک غول‌کش", tag: "Fantasy / Action" },
+      { en: "Thor (2011)", fa: "ثور", tag: "Fantasy / MCU" }
+    ];
+
+    const series = [
+      { en: "Game of Thrones", fa: "بازی تاج‌وتخت", tag: "Fantasy / Drama" },
+      { en: "Breaking Bad", fa: "بریکینگ بد", tag: "Crime / Drama" },
+      { en: "Dark", fa: "تاریک (آلمان)", tag: "Sci-Fi / Mystery" },
+      { en: "Westworld", fa: "وست‌ورلد", tag: "Sci-Fi / Drama" },
+      { en: "True Detective (Season 1)", fa: "کارآگاه حقیقی (فصل اول)", tag: "Crime / Mystery" },
+      { en: "Black Mirror", fa: "آینه سیاه", tag: "Sci-Fi / Dystopia" },
+      { en: "Peaky Blinders", fa: "پیکی بلایندرز", tag: "Crime / Period" },
+      { en: "Stranger Things", fa: "چیزهای عجیب", tag: "Sci-Fi / Horror" },
+      { en: "Fringe", fa: "فرینج", tag: "Sci-Fi / Mystery" },
+      { en: "From", fa: "از جانب (فرام)", tag: "Mystery / Horror" },
+      { en: "Severance", fa: "جداسازی", tag: "Sci-Fi / Thriller" },
+      { en: "Lucifer", fa: "لوسیفر", tag: "Fantasy / Crime" },
+      { en: "The Lord of the Rings: The Rings of Power", fa: "ارباب حلقه‌ها: حلقه‌های قدرت", tag: "Fantasy" },
+      { en: "The Big Bang Theory", fa: "تئوری بیگ‌بنگ", tag: "Sitcom / Comedy" },
+      { en: "The Witcher", fa: "ویچر", tag: "Fantasy / Action" },
+      { en: "Wednesday", fa: "ونزدی", tag: "Fantasy / Mystery" },
+      { en: "The Wheel of Time", fa: "چرخ زمان", tag: "Fantasy" },
+      { en: "Grimm", fa: "گریم", tag: "Fantasy / Mystery" },
+      { en: "Money Heist (La Casa de Papel)", fa: "سرقت پول / خانه کاغذی", tag: "Action / Crime" }
+    ];
+
+    function renderList(items, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(item => `
+        <div class="card">
+          <div>
+            <div class="card-title">${item.en}</div>
+            <div class="card-fa-title">${item.fa}</div>
+          </div>
+          <div class="card-footer">
+            <span class="badge ${item.watched ? 'watched' : ''}">${item.watched ? 'دیده‌شده ✓' : item.tag}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderList(movies, 'moviesGrid');
+    renderList(franchises, 'franchisesGrid');
+    renderList(fantasy, 'fantasyGrid');
+    renderList(series, 'seriesGrid');
+
+    // Filter by Category
+    function filterCategory(cat) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      document.querySelectorAll('.category-block').forEach(block => {
+        if (cat === 'all' || block.getAttribute('data-cat') === cat) {
+          block.style.display = 'block';
+        } else {
+          block.style.display = 'none';
+        }
+      });
+    }
+
+    // Live Search
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+      const query = e.target.value.toLowerCase();
+      document.querySelectorAll('.card').forEach(card => {
+        const text = card.innerText.toLowerCase();
+        if (text.includes(query)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
